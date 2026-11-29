@@ -6,18 +6,18 @@ A mobile-first, white-label app that takes a local coaching institute **offline 
 
 ## Demo
 
-| Screen | What you see |
-| --- | --- |
-| Login | Institute logo + name, mobile number, 4-digit OTP, role picker |
-| Branding Studio | Change name, logo, colors, theme, and preview everything live |
+The app opens in **Instant Demo Mode** — no OTP needed. On the login screen, tap any role (Student / Parent / Teacher / Malik) to jump straight into a realistic, pre-filled demo account (100 students, ₹1,70,000 collected, 15 pending fees, Class 10 & Class 12 batches, notes, and test results).
 
-Open the demo, tap **Owner? Customize this app** on the login screen to try the Branding Studio.
+During a live pitch, use the **Viewing as** dropdown in the top bar to switch roles in one tap, and turn on **🎯 Pitch Guide** for a guided walkthrough with a **Next Feature →** button.
 
 ## What it can do
 
-- **White-label branding** — set the coaching name, tagline, and logo (or auto initials), pick a brand color, and switch Light / Dark / Auto plus card styles. Changes apply across the whole app instantly.
-- **Branded login** — mobile + OTP entry with Student / Parent / Teacher / Malik roles.
-- **Live preview** — see the login screen, timetable, and fee receipt update as you edit branding.
+- **White-label branding** — coaching name, tagline, logo (or auto initials), brand color, Light / Dark / Auto theme, and card styles. Changes apply across the whole app instantly, with a live preview.
+- **Malik (Owner)** — fee collection dashboard with defaulter list and 1-tap WhatsApp reminders, broadcast announcements, batch management, and the Branding Studio.
+- **Teacher** — 1-minute batch attendance marking (auto parent alerts) and test marks entry with auto ranks.
+- **Parent** — live child attendance calendar, UPI fee payment, branded PDF receipts, and test results.
+- **Student** — daily timetable with live "ABHI" badge, subject-wise notes/DPPs, and test analytics.
+- **Pitch Guide** — Hinglish feature spotlights and a guided next-step tour for sales demos.
 
 ## Roles
 
@@ -28,7 +28,7 @@ Open the demo, tap **Owner? Customize this app** on the login screen to try the 
 
 ## Tech
 
-Next.js (App Router) + Tailwind CSS + TypeScript. Data is stored locally for now and structured to plug into Supabase later.
+Next.js (App Router) + Tailwind CSS + TypeScript. Data is seeded locally for the demo and structured to plug into Supabase later.
 
 ## Run locally
 
