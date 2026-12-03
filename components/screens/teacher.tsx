@@ -1,16 +1,106 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BATCHES, STUDENTS } from "@/lib/demo-data";
+import { useRouter, useSearchParams } from "next/navigation";
+import { BATCHES, STUDENTS, TEACHER_SUBJECTS } from "@/lib/demo-data";
 
-const BATCH_A = STUDENTS.filter((s) => s.batchId === "b1");
+function useBatchContext(fallbackBatch: string) {
+  const router = useRouter();
+  const params = useSearchParams();
+  const batchId = params.get("batch") || fallbackBatch;
+  const batch = BATCHES.find((b) => b.id === batchId) ?? BATCHES[0];
+  const subject =
+    params.get("subject") ||
+    batch.subjects[0] ||
+    TEACHER_SUBJECTS[0] ||
+    "Maths";
+  const setSubject = (s: string) =>
+    router.replace(
+      `/app?role=teacher&tab=${params.get("tab") || "attendance"}&batch=${batch.id}&subject=${s}`
+    );
+  return { batch, subject, setSubject };
+}
+
+export function TeacherBatches() {
+  const router = useRouter();
+  const [filter, setFilter] = useState("Sab");
+
+  const subjects = ["Sab", ...TEACHER_SUBJECTS];
+  const list =
+    filter === "Sab"
+      ? BATCHES
+      : BATCHES.filter((b) => b.subjects.includes(filter));
+
+  const open = (tab: string, batchId: string, subject: string) =>
+    router.replace(
+      `/app?role=teacher&tab=${tab}&batch=${batchId}&subject=${subject}`
+    );
+
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {subjects.map((s) => (
+          <button
+            key={s}
+            onClick={() => setFilter(s)}
+            className="pill shrink-0 border"
+            style={
+              filter === s
+                ? {
+                    backgroundColor: "var(--brand-primary)",
+                    color: "var(--brand-primary-foreground)",
+                    borderColor: "var(--brand-primary)",
+                  }
+                : {}
+            }
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
+      <div className="space-y-3">
+        {list.map((b) => (
+          <div key={b.id} className="card p-4">
+            <p className="text-sm font-semibold">
+              {b.name} · {b.time}
+            </p>
+            <p className="text-xs text-muted">
+              {b.subjects.length > 1 ? "Subjects" : "Subject"}:{" "}
+              {b.subjects.join(", ")}
+            </p>
+            <div className="mt-3 flex gap-2">
+              <button
+                className="pill border flex-1 justify-center py-2"
+                style={{ color: "var(--brand-primary)" }}
+                onClick={() => open("attendance", b.id, b.subjects[0])}
+              >
+                Attendance
+              </button>
+              <button
+                className="btn-primary flex-1 px-3 py-2 text-sm"
+                onClick={() => open("marks", b.id, b.subjects[0])}
+              >
+                Marks Entry
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function TeacherAttendance() {
+  const { batch, subject, setSubject } = useBatchContext("b1");
   const [absent, setAbsent] = useState<Set<string>>(new Set());
   const [saved, setSaved] = useState(false);
-  const batch = BATCHES[0];
 
-  const present = BATCH_A.length - absent.size;
+  const roster = useMemo(
+    () => STUDENTS.filter((s) => s.batchId === batch.id),
+    [batch.id]
+  );
+  const present = roster.length - absent.size;
 
   const toggle = (id: string) => {
     setSaved(false);
@@ -28,6 +118,26 @@ export function TeacherAttendance() {
         <p className="text-xs text-muted">
           {batch.time} · {batch.room}
         </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {batch.subjects.map((s) => (
+            <button
+              key={s}
+              onClick={() => setSubject(s)}
+              className="pill border"
+              style={
+                subject === s
+                  ? {
+                      backgroundColor: "var(--brand-primary)",
+                      color: "var(--brand-primary-foreground)",
+                      borderColor: "var(--brand-primary)",
+                    }
+                  : {}
+              }
+            >
+              {s}
+            </button>
+          ))}
+        </div>
         <div className="mt-3 flex gap-2 text-xs">
           <span
             className="pill"
@@ -36,7 +146,7 @@ export function TeacherAttendance() {
               color: "var(--brand-primary)",
             }}
           >
-            PRESENT: {present} / {BATCH_A.length}
+            PRESENT: {present} / {roster.length}
           </span>
           <span
             className="pill"
@@ -51,13 +161,10 @@ export function TeacherAttendance() {
       </div>
 
       <div className="space-y-2">
-        {BATCH_A.map((s) => {
+        {roster.map((s) => {
           const isAbsent = absent.has(s.id);
           return (
-            <div
-              key={s.id}
-              className="card flex items-center gap-3 p-3"
-            >
+            <div key={s.id} className="card flex items-center gap-3 p-3">
               <div
                 className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-primary-foreground"
                 style={{ backgroundColor: "var(--brand-primary)" }}
@@ -112,22 +219,53 @@ export function TeacherAttendance() {
         className="btn-primary w-full"
         onClick={() => setSaved(true)}
       >
-        {saved ? "✓ Saved · parents ko message chala gaya" : "Save · parents ko message"}
+        {saved
+          ? "✓ Saved · parents ko message chala gaya"
+          : "Save · parents ko message"}
       </button>
     </div>
   );
 }
 
 export function TeacherMarks() {
+  const { batch, subject, setSubject } = useBatchContext("b1");
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
-  const roster = useMemo(() => BATCH_A.slice(0, 10), []);
+
+  const roster = useMemo(
+    () => STUDENTS.filter((s) => s.batchId === batch.id).slice(0, 10),
+    [batch.id]
+  );
 
   return (
     <div className="space-y-4">
       <div className="card p-4">
-        <p className="font-bold">Unit Test 3 · Maths</p>
-        <p className="text-xs text-muted">out of 100</p>
+        <p className="font-bold">
+          Unit Test 3 · {subject}
+        </p>
+        <p className="text-xs text-muted">
+          {batch.name} · out of 100
+        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {batch.subjects.map((s) => (
+            <button
+              key={s}
+              onClick={() => setSubject(s)}
+              className="pill border"
+              style={
+                subject === s
+                  ? {
+                      backgroundColor: "var(--brand-primary)",
+                      color: "var(--brand-primary-foreground)",
+                      borderColor: "var(--brand-primary)",
+                    }
+                  : {}
+              }
+            >
+              {s}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="space-y-2">

@@ -1,10 +1,10 @@
-export type Role = "student" | "parent" | "teacher" | "malik";
+export type Role = "student" | "parent" | "teacher" | "owner";
 
 export const ROLE_LABELS: Record<Role, string> = {
   student: "Student",
   parent: "Parent",
   teacher: "Teacher",
-  malik: "Malik",
+  owner: "Owner",
 };
 
 export type TabDef = { key: string; label: string; icon: string };
@@ -23,45 +23,45 @@ export const NAV: Record<Role, TabDef[]> = {
     { key: "profile", label: "Profile", icon: "👤" },
   ],
   teacher: [
+    { key: "batches", label: "Batches", icon: "🏫" },
     { key: "attendance", label: "Attendance", icon: "✅" },
     { key: "marks", label: "Marks", icon: "📝" },
   ],
-  malik: [
+  owner: [
     { key: "fees", label: "Fees", icon: "💰" },
     { key: "announcement", label: "Announcement", icon: "📢" },
     { key: "branding", label: "App Customize", icon: "🎨" },
-    { key: "batches", label: "Batches", icon: "🏫" },
   ],
 };
 
 export const DEFAULT_TAB: Record<Role, string> = {
   student: "timetable",
   parent: "attendance",
-  teacher: "attendance",
-  malik: "fees",
+  teacher: "batches",
+  owner: "fees",
 };
 
 export type PitchStep = { role: Role; tab: string };
 
 export const PITCH_ORDER: PitchStep[] = [
-  { role: "malik", tab: "fees" },
-  { role: "malik", tab: "branding" },
-  { role: "malik", tab: "announcement" },
+  { role: "owner", tab: "fees" },
+  { role: "owner", tab: "branding" },
+  { role: "owner", tab: "announcement" },
   { role: "teacher", tab: "attendance" },
   { role: "parent", tab: "attendance" },
   { role: "student", tab: "notes" },
 ];
 
 export const PITCH_COPY: Record<string, { title: string; body: string }> = {
-  "malik:fees": {
+  "owner:fees": {
     title: "Fees ka Hisaab",
     body: "100 bachchon ka hisaab ek nazar mein — register ki zaroorat nahi, 1-tap mein sabko WhatsApp reminder.",
   },
-  "malik:branding": {
+  "owner:branding": {
     title: "Apna App Sajao",
     body: "Aapki coaching ka naam, logo, aur brand color — poora app aapke brand ka ban jayega.",
   },
-  "malik:announcement": {
+  "owner:announcement": {
     title: "Broadcast Announcement",
     body: "WhatsApp group mein message gum hone ki tension khatam — sabko direct pinned notice.",
   },
@@ -86,13 +86,17 @@ export type Batch = {
   name: string;
   time: string;
   room: string;
-  subject: string;
+  subjects: string[];
 };
 
 export const BATCHES: Batch[] = [
-  { id: "b1", name: "Class 10 · Batch A", time: "4:00 PM", room: "Room 2", subject: "Maths" },
-  { id: "b2", name: "Class 12 · Science", time: "6:00 PM", room: "Room 1", subject: "Science" },
+  { id: "b1", name: "Class 10 · Batch A", time: "4:00 PM", room: "Room 2", subjects: ["Maths", "Science"] },
+  { id: "b2", name: "Class 12 · Science", time: "6:00 PM", room: "Room 1", subjects: ["Science"] },
 ];
+
+export const TEACHER_SUBJECTS: string[] = Array.from(
+  new Set(BATCHES.flatMap((b) => b.subjects))
+);
 
 const FIRST = [
   "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan",

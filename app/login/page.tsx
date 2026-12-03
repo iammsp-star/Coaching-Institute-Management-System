@@ -10,7 +10,7 @@ const ROLES: { key: Role; label: string }[] = [
   { key: "student", label: "Student" },
   { key: "parent", label: "Parent" },
   { key: "teacher", label: "Teacher" },
-  { key: "malik", label: "Malik" },
+  { key: "owner", label: "Owner" },
 ];
 
 export default function LoginPage() {
@@ -121,7 +121,7 @@ export default function LoginPage() {
               <button
                 className="btn-primary w-full"
                 disabled={otp.length !== 4}
-                onClick={() => demoLogin("malik")}
+                onClick={() => demoLogin("owner")}
               >
                 Verify & Continue
               </button>

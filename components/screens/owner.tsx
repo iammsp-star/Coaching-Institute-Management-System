@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { BrandingStudio } from "@/components/branding-studio";
-import { BATCHES, FEES, FEE_AMOUNT, MONTH_NAME, STUDENTS } from "@/lib/demo-data";
+import { FEES, FEE_AMOUNT, MONTH_NAME, STUDENTS } from "@/lib/demo-data";
 
-export function MalikFees() {
+export function OwnerFees() {
   const [reminded, setReminded] = useState<Set<string>>(new Set());
 
   const { collected, total, paid, pending } = useMemo(() => {
@@ -94,7 +94,7 @@ export function MalikFees() {
   );
 }
 
-export function MalikAnnouncement() {
+export function OwnerAnnouncement() {
   const [text, setText] = useState("");
   const [audience, setAudience] = useState<Set<string>>(new Set(["Students", "Parents"]));
   const [sent, setSent] = useState(false);
@@ -159,32 +159,6 @@ export function MalikAnnouncement() {
   );
 }
 
-export function MalikBatches() {
-  return (
-    <div className="space-y-3">
-      {BATCHES.map((b) => {
-        const count = STUDENTS.filter((s) => s.batchId === b.id).length;
-        return (
-          <div key={b.id} className="card flex items-center gap-3 p-4">
-            <div
-              className="flex h-10 w-10 items-center justify-center rounded-card text-lg"
-              style={{ backgroundColor: "var(--brand-primary-soft)" }}
-            >
-              🏫
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-semibold">{b.name}</p>
-              <p className="text-xs text-muted">
-                {b.time} · {b.room} · {count} students
-              </p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-export function MalikBranding() {
+export function OwnerBranding() {
   return <BrandingStudio />;
 }

@@ -6,15 +6,15 @@ A mobile-first, white-label app that takes a local coaching institute **offline 
 
 ## Demo
 
-The app opens in **Instant Demo Mode** — no OTP needed. On the login screen, tap any role (Student / Parent / Teacher / Malik) to jump straight into a realistic, pre-filled demo account (100 students, ₹1,70,000 collected, 15 pending fees, Class 10 & Class 12 batches, notes, and test results).
+The app opens in **Instant Demo Mode** — no OTP needed. On the login screen, tap any role (Student / Parent / Teacher / Owner) to jump straight into a realistic, pre-filled demo account (100 students, ₹1,70,000 collected, 15 pending fees, Class 10 & Class 12 batches, notes, and test results).
 
 During a live pitch, use the **Viewing as** dropdown in the top bar to switch roles in one tap, and turn on **🎯 Pitch Guide** for a guided walkthrough with a **Next Feature →** button.
 
 ## What it can do
 
 - **White-label branding** — coaching name, tagline, logo (or auto initials), brand color, Light / Dark / Auto theme, and card styles. Changes apply across the whole app instantly, with a live preview.
-- **Malik (Owner)** — fee collection dashboard with defaulter list and 1-tap WhatsApp reminders, broadcast announcements, batch management, and the Branding Studio.
-- **Teacher** — 1-minute batch attendance marking (auto parent alerts) and test marks entry with auto ranks.
+- **Owner** — fee collection dashboard with defaulter list and 1-tap WhatsApp reminders, broadcast announcements, and the Branding Studio.
+- **Teacher** — batch list with subject mapping, 1-minute batch attendance marking (auto parent alerts), and multi-subject test marks entry with auto ranks.
 - **Parent** — live child attendance calendar, UPI fee payment, branded PDF receipts, and test results.
 - **Student** — daily timetable with live "ABHI" badge, subject-wise notes/DPPs, and test analytics.
 - **Pitch Guide** — Hinglish feature spotlights and a guided next-step tour for sales demos.
@@ -23,8 +23,8 @@ During a live pitch, use the **Viewing as** dropdown in the top bar to switch ro
 
 - **Student** — timetable, notes, results
 - **Parent** — attendance, fees, results
-- **Teacher** — attendance marking, marks entry
-- **Malik (Owner)** — fees dashboard, announcements, branding, batches
+- **Teacher** — batches (with subject mapping), attendance marking, marks entry
+- **Owner** — fees dashboard, announcements, branding
 
 ## Tech
 

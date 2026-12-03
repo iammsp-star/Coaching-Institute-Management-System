@@ -14,16 +14,19 @@ import {
 } from "@/lib/demo-data";
 import { StudentNotes, StudentTimetable } from "@/components/screens/student";
 import { ParentAttendance, ParentFees } from "@/components/screens/parent";
-import { TeacherAttendance, TeacherMarks } from "@/components/screens/teacher";
 import {
-  MalikAnnouncement,
-  MalikBatches,
-  MalikBranding,
-  MalikFees,
-} from "@/components/screens/malik";
+  TeacherAttendance,
+  TeacherBatches,
+  TeacherMarks,
+} from "@/components/screens/teacher";
+import {
+  OwnerAnnouncement,
+  OwnerBranding,
+  OwnerFees,
+} from "@/components/screens/owner";
 import { ResultScreen } from "@/components/screens/result";
 
-const ROLES: Role[] = ["student", "parent", "teacher", "malik"];
+const ROLES: Role[] = ["student", "parent", "teacher", "owner"];
 
 export function AppClient() {
   const router = useRouter();
@@ -31,9 +34,9 @@ export function AppClient() {
   const { branding } = useBranding();
   const [pitch, setPitch] = useState(false);
 
-  const role = (params.get("role") as Role) || "malik";
+  const role = (params.get("role") as Role) || "owner";
   const tab = params.get("tab") || DEFAULT_TAB[role] || "fees";
-  const safeRole: Role = ROLES.includes(role) ? role : "malik";
+  const safeRole: Role = ROLES.includes(role) ? role : "owner";
 
   const navigate = (r: Role, t: string) =>
     router.replace(`/app?role=${r}&tab=${t}`);
@@ -160,15 +163,15 @@ function Screen({ role, tab }: { role: Role; tab: string }) {
       if (tab === "fees") return <ParentFees />;
       return <ParentAttendance />;
     case "teacher":
+      if (tab === "batches") return <TeacherBatches />;
       if (tab === "marks") return <TeacherMarks />;
       return <TeacherAttendance />;
-    case "malik":
-      if (tab === "branding") return <MalikBranding />;
-      if (tab === "announcement") return <MalikAnnouncement />;
-      if (tab === "batches") return <MalikBatches />;
-      return <MalikFees />;
+    case "owner":
+      if (tab === "branding") return <OwnerBranding />;
+      if (tab === "announcement") return <OwnerAnnouncement />;
+      return <OwnerFees />;
     default:
-      return <MalikFees />;
+      return <OwnerFees />;
   }
 }
 
