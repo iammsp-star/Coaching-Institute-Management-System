@@ -25,6 +25,7 @@ import {
   OwnerFees,
 } from "@/components/screens/owner";
 import { ResultScreen } from "@/components/screens/result";
+import { DEMO_COACHING_ID } from "@/lib/tenant";
 
 const ROLES: Role[] = ["student", "parent", "teacher", "owner"];
 
@@ -37,9 +38,10 @@ export function AppClient() {
   const role = (params.get("role") as Role) || "owner";
   const tab = params.get("tab") || DEFAULT_TAB[role] || "fees";
   const safeRole: Role = ROLES.includes(role) ? role : "owner";
+  const coaching = params.get("coaching") || DEMO_COACHING_ID;
 
   const navigate = (r: Role, t: string) =>
-    router.replace(`/app?role=${r}&tab=${t}`);
+    router.replace(`/app?role=${r}&tab=${t}&coaching=${coaching}`);
 
   const pitchKey = `${safeRole}:${tab}`;
   const pitchCopy = PITCH_COPY[pitchKey];

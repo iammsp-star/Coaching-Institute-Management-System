@@ -1,3 +1,5 @@
+import { DEMO_COACHING_ID } from "@/lib/tenant";
+
 export type Role = "student" | "parent" | "teacher" | "owner";
 
 export const ROLE_LABELS: Record<Role, string> = {
@@ -83,6 +85,7 @@ export const PITCH_COPY: Record<string, { title: string; body: string }> = {
 
 export type Batch = {
   id: string;
+  coachingId: string;
   name: string;
   time: string;
   room: string;
@@ -90,13 +93,40 @@ export type Batch = {
 };
 
 export const BATCHES: Batch[] = [
-  { id: "b1", name: "Class 10 · Batch A", time: "4:00 PM", room: "Room 2", subjects: ["Maths", "Science"] },
-  { id: "b2", name: "Class 12 · Science", time: "6:00 PM", room: "Room 1", subjects: ["Science"] },
+  { id: "b1", coachingId: DEMO_COACHING_ID, name: "Class 10 · Batch A", time: "4:00 PM", room: "Room 2", subjects: ["Maths", "Science"] },
+  { id: "b2", coachingId: DEMO_COACHING_ID, name: "Class 12 · Science", time: "6:00 PM", room: "Room 1", subjects: ["Science"] },
 ];
 
 export const TEACHER_SUBJECTS: string[] = Array.from(
   new Set(BATCHES.flatMap((b) => b.subjects))
 );
+
+/** Teacher ⇄ batch ⇄ subject assignments (the scoping source of truth). */
+export type TeacherAssignment = {
+  teacherId: string;
+  coachingId: string;
+  batchId: string;
+  subject: string;
+};
+
+export const TEACHER_ASSIGNMENTS: TeacherAssignment[] = [
+  { teacherId: "t1", coachingId: DEMO_COACHING_ID, batchId: "b1", subject: "Maths" },
+  { teacherId: "t1", coachingId: DEMO_COACHING_ID, batchId: "b1", subject: "Science" },
+  { teacherId: "t1", coachingId: DEMO_COACHING_ID, batchId: "b2", subject: "Science" },
+];
+
+/** Batches + subjects a given teacher may access within a coaching tenant. */
+export function teacherScopedBatches(
+  teacherId: string,
+  coachingId: string = DEMO_COACHING_ID
+): Batch[] {
+  const ids = new Set(
+    TEACHER_ASSIGNMENTS.filter(
+      (a) => a.teacherId === teacherId && a.coachingId === coachingId
+    ).map((a) => a.batchId)
+  );
+  return BATCHES.filter((b) => b.coachingId === coachingId && ids.has(b.id));
+}
 
 const FIRST = [
   "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan",
@@ -110,7 +140,9 @@ const LAST = [
 
 export type Student = {
   id: string;
+  coachingId: string;
   name: string;
+  phone: string;
   roll: number;
   batchId: string;
   parent: string;
@@ -123,7 +155,9 @@ function buildStudents(): Student[] {
     const last = LAST[(i * 7 + 3) % LAST.length];
     out.push({
       id: `s${i + 1}`,
+      coachingId: DEMO_COACHING_ID,
       name: `${first} ${last}`,
+      phone: `90000${String(10000 + i).padStart(5, "0")}`,
       roll: i + 1,
       batchId: i < 30 ? "b1" : "b2",
       parent: `${FIRST[(i + 5) % FIRST.length]} ${last}`,
@@ -139,6 +173,7 @@ export const DEMO_CHILD = STUDENTS[0]; // Aarav Sharma — parent's child
 export type FeeStatus = "paid" | "pending";
 export type Fee = {
   studentId: string;
+  coachingId: string;
   name: string;
   amount: number;
   status: FeeStatus;
@@ -156,6 +191,7 @@ export const FEES: Fee[] = STUDENTS.map((s, i) => {
   const pending = i >= 85; // last 15 pending
   return {
     studentId: s.id,
+    coachingId: DEMO_COACHING_ID,
     name: s.name,
     amount: FEE_AMOUNT,
     status: pending ? "pending" : "paid",
@@ -174,6 +210,7 @@ export const FEE_HISTORY = [
 
 export type Note = {
   id: string;
+  coachingId: string;
   subject: string;
   title: string;
   size: string;
@@ -182,15 +219,16 @@ export type Note = {
 };
 
 export const NOTES: Note[] = [
-  { id: "n1", subject: "Maths", title: "Ch 5 · Quadratic Equations", size: "1.2 MB", date: "2 din pehle", isNew: true },
-  { id: "n2", subject: "Science", title: "Ch 3 · Light & Reflection", size: "2.4 MB", date: "4 din pehle", isNew: true },
-  { id: "n3", subject: "Maths", title: "DPP 12 · Trigonometry", size: "800 KB", date: "1 hafta pehle" },
-  { id: "n4", subject: "English", title: "Ch 2 · Tenses Revision", size: "640 KB", date: "1 hafta pehle" },
-  { id: "n5", subject: "Science", title: "DPP 9 · Chemical Reactions", size: "910 KB", date: "2 hafte pehle" },
-  { id: "n6", subject: "Maths", title: "Ch 4 · Linear Equations", size: "1.1 MB", date: "3 hafte pehle" },
+  { id: "n1", coachingId: DEMO_COACHING_ID, subject: "Maths", title: "Ch 5 · Quadratic Equations", size: "1.2 MB", date: "2 din pehle", isNew: true },
+  { id: "n2", coachingId: DEMO_COACHING_ID, subject: "Science", title: "Ch 3 · Light & Reflection", size: "2.4 MB", date: "4 din pehle", isNew: true },
+  { id: "n3", coachingId: DEMO_COACHING_ID, subject: "Maths", title: "DPP 12 · Trigonometry", size: "800 KB", date: "1 hafta pehle" },
+  { id: "n4", coachingId: DEMO_COACHING_ID, subject: "English", title: "Ch 2 · Tenses Revision", size: "640 KB", date: "1 hafta pehle" },
+  { id: "n5", coachingId: DEMO_COACHING_ID, subject: "Science", title: "DPP 9 · Chemical Reactions", size: "910 KB", date: "2 hafte pehle" },
+  { id: "n6", coachingId: DEMO_COACHING_ID, subject: "Maths", title: "Ch 4 · Linear Equations", size: "1.1 MB", date: "3 hafte pehle" },
 ];
 
 export const TEST = {
+  coachingId: DEMO_COACHING_ID,
   name: "Unit Test 3 · Maths",
   max: 100,
   obtained: 78,

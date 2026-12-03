@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { BATCHES, STUDENTS, TEACHER_SUBJECTS } from "@/lib/demo-data";
+import { BATCHES, STUDENTS, TEACHER_SUBJECTS, teacherScopedBatches } from "@/lib/demo-data";
 
 function useBatchContext(fallbackBatch: string) {
   const router = useRouter();
@@ -25,11 +25,14 @@ export function TeacherBatches() {
   const router = useRouter();
   const [filter, setFilter] = useState("Sab");
 
-  const subjects = ["Sab", ...TEACHER_SUBJECTS];
+  // Teachers only ever see batches assigned to them within their coaching.
+  const myBatches = teacherScopedBatches("t1");
+  const mySubjects = Array.from(new Set(myBatches.flatMap((b) => b.subjects)));
+  const subjects = ["Sab", ...mySubjects];
   const list =
     filter === "Sab"
-      ? BATCHES
-      : BATCHES.filter((b) => b.subjects.includes(filter));
+      ? myBatches
+      : myBatches.filter((b) => b.subjects.includes(filter));
 
   const open = (tab: string, batchId: string, subject: string) =>
     router.replace(

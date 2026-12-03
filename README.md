@@ -30,6 +30,13 @@ During a live pitch, use the **Viewing as** dropdown in the top bar to switch ro
 
 Next.js (App Router) + Tailwind CSS + TypeScript. Data is seeded locally for the demo and structured to plug into Supabase later.
 
+## Security (multi-tenant)
+
+- Every tenant-owned table carries `coaching_id`; the full schema, Row-Level Security policies, and a `demo_coaching_id` seed live in `supabase/schema.sql`.
+- RLS enforces: same-coaching access only, teacher scoping to assigned `batch_id` + `subject`, and student/parent access limited to their own/child's rows. The `service_role` key never reaches the browser.
+- Student/parent phone numbers are protected by composite uniqueness `(coaching_id, phone_number)` and are only exposed to the Owner.
+- Demo data is isolated under `demo_coaching_id`, so pitch testing never touches a real institute's data.
+
 ## Run locally
 
 ```bash

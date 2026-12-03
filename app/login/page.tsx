@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { BrandLogo } from "@/components/brand-logo";
 import { useBranding } from "@/components/branding-provider";
 import { DEFAULT_TAB, Role } from "@/lib/demo-data";
+import { DEMO_COACHING_ID } from "@/lib/tenant";
 
 const ROLES: { key: Role; label: string }[] = [
   { key: "student", label: "Student" },
@@ -23,7 +24,9 @@ export default function LoginPage() {
   const validPhone = /^[6-9]\d{9}$/.test(phone);
 
   const demoLogin = (role: Role) =>
-    router.push(`/app?role=${role}&tab=${DEFAULT_TAB[role]}`);
+    router.push(
+      `/app?role=${role}&tab=${DEFAULT_TAB[role]}&coaching=${DEMO_COACHING_ID}`
+    );
 
   return (
     <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-10">
