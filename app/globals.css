@@ -50,6 +50,16 @@ html,
 body {
   padding: 0;
   margin: 0;
+  overflow-x: hidden;
+}
+
+/* Prevent iOS/Android auto-zoom on focus: keep form text >= 16px. */
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 body {
@@ -82,5 +92,24 @@ body {
   }
   .pill {
     @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+  }
+}
+
+/* ---------- Print / PDF export (receipts, reports) ---------- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .card {
+    break-inside: avoid;
   }
 }

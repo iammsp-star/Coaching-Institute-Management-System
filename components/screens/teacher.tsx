@@ -62,7 +62,7 @@ export function TeacherBatches() {
         ))}
       </div>
 
-      <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {list.map((b) => (
           <div key={b.id} className="card p-4">
             <p className="text-sm font-semibold">
@@ -163,7 +163,7 @@ export function TeacherAttendance() {
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         {roster.map((s) => {
           const isAbsent = absent.has(s.id);
           return (
@@ -271,7 +271,7 @@ export function TeacherMarks() {
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         {roster.map((s) => (
           <div key={s.id} className="card flex items-center gap-3 p-3">
             <div className="flex-1">

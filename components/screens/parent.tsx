@@ -87,7 +87,7 @@ export function ParentFees() {
 
       <div className="card p-4">
         <h2 className="mb-3 text-sm font-bold">Pichli Fees</h2>
-        <div className="space-y-2">
+        <div className="grid gap-2 sm:grid-cols-2">
           {FEE_HISTORY.map((h) => (
             <div
               key={h.month}

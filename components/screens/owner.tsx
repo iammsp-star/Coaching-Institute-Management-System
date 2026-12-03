@@ -57,7 +57,7 @@ export function OwnerFees() {
 
       <div className="card p-4">
         <h2 className="mb-2 text-sm font-bold">Baaki Fees</h2>
-        <div className="space-y-2">
+        <div className="grid gap-2 sm:grid-cols-2">
           {defaulters.map((f) => (
             <div
               key={f.studentId}

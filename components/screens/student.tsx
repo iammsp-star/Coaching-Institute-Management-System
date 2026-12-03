@@ -40,7 +40,7 @@ export function StudentTimetable() {
         ))}
       </div>
 
-      <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {TIMETABLE.map((c) => (
           <div key={c.subject} className="card flex items-center gap-3 p-4">
             <div
@@ -102,7 +102,7 @@ export function StudentNotes() {
         ))}
       </div>
 
-      <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {list.map((n) => (
           <div key={n.id} className="card flex items-center gap-3 p-4">
             <div

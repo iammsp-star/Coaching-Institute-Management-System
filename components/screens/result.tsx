@@ -4,7 +4,7 @@ import { TEST } from "@/lib/demo-data";
 
 export function ResultScreen() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 lg:max-w-2xl">
       <div className="card p-5 text-center">
         <p className="text-sm text-muted">{TEST.name}</p>
         <p className="mt-1 text-4xl font-extrabold">

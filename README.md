@@ -30,6 +30,10 @@ During a live pitch, use the **Viewing as** dropdown in the top bar to switch ro
 
 Next.js (App Router) + Tailwind CSS + TypeScript. Data is seeded locally for the demo and structured to plug into Supabase later.
 
+## Responsive
+
+Mobile-first single column with bottom navigation on phones; balanced 2-column card grids on tablets; a left sidebar rail + spacious workspace on laptops/desktops. Zero horizontal scroll, 16px inputs to avoid mobile zoom, and print-friendly receipts/reports.
+
 ## Security (multi-tenant)
 
 - Every tenant-owned table carries `coaching_id`; the full schema, Row-Level Security policies, and a `demo_coaching_id` seed live in `supabase/schema.sql`.

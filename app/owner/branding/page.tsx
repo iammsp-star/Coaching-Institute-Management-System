@@ -9,7 +9,7 @@ export default function BrandingPage() {
         <h1 className="text-lg font-bold">Apna App Sajao</h1>
         <p className="text-xs text-muted">Branding &amp; Theme Studio</p>
       </header>
-      <div className="mx-auto max-w-md px-4 py-5">
+      <div className="mx-auto max-w-md px-4 py-5 lg:max-w-2xl">
         <BrandingStudio />
       </div>
     </main>
