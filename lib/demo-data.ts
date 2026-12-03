@@ -28,6 +28,7 @@ export const NAV: Record<Role, TabDef[]> = {
     { key: "batches", label: "Batches", icon: "🏫" },
     { key: "attendance", label: "Attendance", icon: "✅" },
     { key: "marks", label: "Marks", icon: "📝" },
+    { key: "notes", label: "Notes", icon: "📄" },
   ],
   owner: [
     { key: "fees", label: "Fees", icon: "💰" },
@@ -70,6 +71,10 @@ export const PITCH_COPY: Record<string, { title: string; body: string }> = {
   "teacher:attendance": {
     title: "Attendance Lena",
     body: "1 minute mein attendance, aur absent bachche ke parents ko turant automatic message.",
+  },
+  "teacher:notes": {
+    title: "Notes Upload",
+    body: "Teacher 10 second mein PDF notes ya DPP upload kare—WhatsApp group mein PDF dhoondhne ka jhanjhat khatam, seedha Student ke Notes tab mein NEW badge ke saath dikhega.",
   },
   "parent:attendance": {
     title: "Live Attendance",
@@ -208,24 +213,36 @@ export const FEE_HISTORY = [
   { month: "August", amount: FEE_AMOUNT, paidOn: "Aug 6" },
 ];
 
+export type NoteType = "pdf" | "dpp" | "link";
+
 export type Note = {
   id: string;
   coachingId: string;
+  batchId: string;
   subject: string;
   title: string;
+  type: NoteType;
   size: string;
   date: string;
   isNew?: boolean;
+  uploadedBy: string;
+  url?: string;
 };
 
 export const NOTES: Note[] = [
-  { id: "n1", coachingId: DEMO_COACHING_ID, subject: "Maths", title: "Ch 5 · Quadratic Equations", size: "1.2 MB", date: "2 din pehle", isNew: true },
-  { id: "n2", coachingId: DEMO_COACHING_ID, subject: "Science", title: "Ch 3 · Light & Reflection", size: "2.4 MB", date: "4 din pehle", isNew: true },
-  { id: "n3", coachingId: DEMO_COACHING_ID, subject: "Maths", title: "DPP 12 · Trigonometry", size: "800 KB", date: "1 hafta pehle" },
-  { id: "n4", coachingId: DEMO_COACHING_ID, subject: "English", title: "Ch 2 · Tenses Revision", size: "640 KB", date: "1 hafta pehle" },
-  { id: "n5", coachingId: DEMO_COACHING_ID, subject: "Science", title: "DPP 9 · Chemical Reactions", size: "910 KB", date: "2 hafte pehle" },
-  { id: "n6", coachingId: DEMO_COACHING_ID, subject: "Maths", title: "Ch 4 · Linear Equations", size: "1.1 MB", date: "3 hafte pehle" },
+  { id: "n1", coachingId: DEMO_COACHING_ID, batchId: "b1", subject: "Maths", title: "Ch 5 · Quadratic Equations", type: "pdf", size: "1.2 MB", date: "2 din pehle", isNew: true, uploadedBy: "t1" },
+  { id: "n2", coachingId: DEMO_COACHING_ID, batchId: "b2", subject: "Science", title: "Ch 3 · Light & Reflection", type: "pdf", size: "2.4 MB", date: "4 din pehle", isNew: true, uploadedBy: "t1" },
+  { id: "n3", coachingId: DEMO_COACHING_ID, batchId: "b1", subject: "Maths", title: "DPP 12 · Trigonometry", type: "dpp", size: "800 KB", date: "1 hafta pehle", uploadedBy: "t1" },
+  { id: "n4", coachingId: DEMO_COACHING_ID, batchId: "b1", subject: "English", title: "Ch 2 · Tenses Revision", type: "pdf", size: "640 KB", date: "1 hafta pehle", uploadedBy: "t1" },
+  { id: "n5", coachingId: DEMO_COACHING_ID, batchId: "b2", subject: "Science", title: "DPP 9 · Chemical Reactions", type: "dpp", size: "910 KB", date: "2 hafte pehle", uploadedBy: "t1" },
+  { id: "n6", coachingId: DEMO_COACHING_ID, batchId: "b1", subject: "Maths", title: "Ch 4 · Linear Equations", type: "pdf", size: "1.1 MB", date: "3 hafte pehle", uploadedBy: "t1" },
 ];
+
+export const NOTE_TYPE_LABELS: Record<NoteType, string> = {
+  pdf: "PDF Notes",
+  dpp: "DPP / Worksheet",
+  link: "Reference Link",
+};
 
 export const TEST = {
   coachingId: DEMO_COACHING_ID,

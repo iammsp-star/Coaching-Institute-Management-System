@@ -18,6 +18,7 @@ import {
   TeacherAttendance,
   TeacherBatches,
   TeacherMarks,
+  TeacherNotes,
 } from "@/components/screens/teacher";
 import {
   OwnerAnnouncement,
@@ -26,6 +27,7 @@ import {
 } from "@/components/screens/owner";
 import { ResultScreen } from "@/components/screens/result";
 import { DEMO_COACHING_ID } from "@/lib/tenant";
+import { NotesProvider } from "@/lib/notes-store";
 
 const ROLES: Role[] = ["student", "parent", "teacher", "owner"];
 
@@ -72,6 +74,7 @@ export function AppClient() {
   );
 
   return (
+    <NotesProvider>
     <div className="min-h-dvh lg:flex">
       {/* Desktop sidebar rail */}
       <aside className="no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-surface/85 backdrop-blur lg:flex">
@@ -224,6 +227,7 @@ export function AppClient() {
         </nav>
       </div>
     </div>
+    </NotesProvider>
   );
 }
 
@@ -241,6 +245,7 @@ function Screen({ role, tab }: { role: Role; tab: string }) {
     case "teacher":
       if (tab === "batches") return <TeacherBatches />;
       if (tab === "marks") return <TeacherMarks />;
+      if (tab === "notes") return <TeacherNotes />;
       return <TeacherAttendance />;
     case "owner":
       if (tab === "branding") return <OwnerBranding />;

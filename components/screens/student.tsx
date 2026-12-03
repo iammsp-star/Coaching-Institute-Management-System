@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import {
-  NOTES,
+  DEMO_CHILD,
+  NOTE_TYPE_LABELS,
   PINNED_ANNOUNCEMENT,
   TIMETABLE,
 } from "@/lib/demo-data";
+import { DEMO_COACHING_ID } from "@/lib/tenant";
+import { useNotes } from "@/lib/notes-store";
 
 export function StudentTimetable() {
   return (
@@ -74,13 +77,19 @@ export function StudentTimetable() {
 }
 
 export function StudentNotes() {
+  const { notes } = useNotes();
   const [subject, setSubject] = useState("Sab");
-  const subjects = ["Sab", "Maths", "Science", "English"];
+
+  // A student only sees notes for their own coaching + batch.
+  const myNotes = notes.filter(
+    (n) => n.coachingId === DEMO_COACHING_ID && n.batchId === DEMO_CHILD.batchId
+  );
+  const subjects = ["Sab", ...Array.from(new Set(myNotes.map((n) => n.subject)))];
   const list =
-    subject === "Sab" ? NOTES : NOTES.filter((n) => n.subject === subject);
+    subject === "Sab" ? myNotes : myNotes.filter((n) => n.subject === subject);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 lg:max-w-4xl">
       <div className="flex gap-2 overflow-x-auto pb-1">
         {subjects.map((s) => (
           <button
@@ -127,7 +136,7 @@ export function StudentNotes() {
                 ) : null}
               </div>
               <p className="text-xs text-muted">
-                {n.subject} · {n.size} · {n.date}
+                {n.subject} · {NOTE_TYPE_LABELS[n.type]} · {n.size} · {n.date}
               </p>
             </div>
             <button
