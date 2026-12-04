@@ -6,6 +6,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { useBranding } from "@/components/branding-provider";
 import { DEFAULT_TAB, Role } from "@/lib/demo-data";
 import { DEMO_COACHING_ID } from "@/lib/tenant";
+import { isDemoMode } from "@/lib/env";
 
 const ROLES: { key: Role; label: string }[] = [
   { key: "student", label: "Student" },
@@ -41,15 +42,21 @@ export default function LoginPage() {
           ) : null}
         </div>
 
-        <div
-          className="mb-4 flex items-center gap-2 rounded-card px-3 py-2 text-xs font-medium"
-          style={{
-            backgroundColor: "var(--brand-primary-soft)",
-            color: "var(--brand-primary)",
-          }}
-        >
-          ⚡ Instant Demo Mode — kisi bhi role pe tap karo, OTP skip
-        </div>
+        {isDemoMode() ? (
+          <div
+            className="mb-4 flex items-center gap-2 rounded-card px-3 py-2 text-xs font-medium"
+            style={{
+              backgroundColor: "var(--brand-primary-soft)",
+              color: "var(--brand-primary)",
+            }}
+          >
+            ⚡ Instant Demo Mode — kisi bhi role pe tap karo, OTP skip
+          </div>
+        ) : (
+          <div className="mb-4 rounded-card bg-surface-2 px-3 py-2 text-xs text-muted">
+            OTP verification required (backend wiring pending).
+          </div>
+        )}
 
         <div className="card p-6">
           {step === "phone" ? (
@@ -70,36 +77,47 @@ export default function LoginPage() {
                 />
               </div>
 
-              <div>
-                <p className="text-sm font-medium text-muted mb-2">
-                  Login as (1-tap demo)
-                </p>
-                <div className="grid grid-cols-4 gap-2">
-                  {ROLES.map((r) => (
-                    <button
-                      key={r.key}
-                      type="button"
-                      onClick={() => demoLogin(r.key)}
-                      className="pill justify-center border py-2.5"
-                      style={{
-                        backgroundColor: "var(--brand-primary)",
-                        color: "var(--brand-primary-foreground)",
-                        borderColor: "var(--brand-primary)",
-                      }}
-                    >
-                      {r.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                className="btn-primary w-full"
-                disabled={!validPhone}
-                onClick={() => setStep("otp")}
-              >
-                Send OTP
-              </button>
+              {isDemoMode() ? (
+                <>
+                  <div>
+                    <p className="text-sm font-medium text-muted mb-2">
+                      Login as (1-tap demo)
+                    </p>
+                    <div className="grid grid-cols-4 gap-2">
+                      {ROLES.map((r) => (
+                        <button
+                          key={r.key}
+                          type="button"
+                          onClick={() => demoLogin(r.key)}
+                          className="pill justify-center border py-2.5"
+                          style={{
+                            backgroundColor: "var(--brand-primary)",
+                            color: "var(--brand-primary-foreground)",
+                            borderColor: "var(--brand-primary)",
+                          }}
+                        >
+                          {r.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <button
+                    className="btn-primary w-full"
+                    disabled={!validPhone}
+                    onClick={() => setStep("otp")}
+                  >
+                    Send OTP
+                  </button>
+                </>
+              ) : (
+                <button
+                  className="btn-primary w-full"
+                  disabled={!validPhone}
+                  onClick={() => setStep("otp")}
+                >
+                  Send OTP
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
@@ -124,7 +142,13 @@ export default function LoginPage() {
               <button
                 className="btn-primary w-full"
                 disabled={otp.length !== 4}
-                onClick={() => demoLogin("owner")}
+                onClick={() => {
+                  if (!isDemoMode()) {
+                    alert("OTP verification requires backend wiring.");
+                    return;
+                  }
+                  demoLogin("owner");
+                }}
               >
                 Verify & Continue
               </button>

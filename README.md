@@ -1,6 +1,8 @@
 # COACHING-INSTITUTE-MANAGEMENT-APP
 
-**Live Demo:** https://coaching-institute-management-app.vercel.app
+**Demo Link (live pitching & walkthroughs):** https://coaching-institute-management-app.vercel.app
+
+**Coaching Institutes Link (Cloudflare — onboarding & selling):** https://coaching-institute-management-app.pages.dev
 
 A mobile-first, white-label app that takes a local coaching institute **offline se online**. Every institute can put its own name, logo, brand color, and theme on the app, so it feels custom-built for them.
 
@@ -40,6 +42,17 @@ Mobile-first single column with bottom navigation on phones; balanced 2-column c
 - RLS enforces: same-coaching access only, teacher scoping to assigned `batch_id` + `subject`, and student/parent access limited to their own/child's rows. The `service_role` key never reaches the browser.
 - Student/parent phone numbers are protected by composite uniqueness `(coaching_id, phone_number)` and are only exposed to the Owner.
 - Demo data is isolated under `demo_coaching_id`, so pitch testing never touches a real institute's data.
+
+## Deployment
+
+- **Demo link (Vercel):** keeps `NEXT_PUBLIC_APP_MODE=demo` — 1-click role switching, Pitch Guide, and sample data stay on.
+- **Coaching institutes link (Cloudflare Pages):** set `NEXT_PUBLIC_APP_MODE=client` and `NEXT_PUBLIC_DEFAULT_COACHING_ID` for the real institute. Build with `npm run pages:build` and deploy `.vercel/output/static` via Wrangler (`npm run pages:dev` for local preview). Note: `@cloudflare/next-on-pages` runs reliably on Linux/macOS/WSL (its Vercel CLI step is flaky on native Windows).
+
+```bash
+# Cloudflare Pages build (run on Linux/macOS/WSL or in CI)
+npm run pages:build
+npx wrangler pages deploy .vercel/output/static
+```
 
 ## Run locally
 

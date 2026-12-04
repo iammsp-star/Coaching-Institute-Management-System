@@ -28,6 +28,7 @@ import {
 import { ResultScreen } from "@/components/screens/result";
 import { DEMO_COACHING_ID } from "@/lib/tenant";
 import { NotesProvider } from "@/lib/notes-store";
+import { defaultCoachingId, isDemoMode } from "@/lib/env";
 
 const ROLES: Role[] = ["student", "parent", "teacher", "owner"];
 
@@ -40,7 +41,7 @@ export function AppClient() {
   const role = (params.get("role") as Role) || "owner";
   const tab = params.get("tab") || DEFAULT_TAB[role] || "fees";
   const safeRole: Role = ROLES.includes(role) ? role : "owner";
-  const coaching = params.get("coaching") || DEMO_COACHING_ID;
+  const coaching = params.get("coaching") || defaultCoachingId();
 
   const navigate = (r: Role, t: string) =>
     router.replace(`/app?role=${r}&tab=${t}&coaching=${coaching}`);
@@ -89,7 +90,7 @@ export function AppClient() {
             </p>
           </div>
         </div>
-        <div className="px-4 pb-3">{roleSelect}</div>
+        <div className="px-4 pb-3">{isDemoMode() ? roleSelect : null}</div>
         <nav className="flex-1 space-y-1 px-2">
           {NAV[safeRole].map((t) => {
             const active = tab === t.key;
@@ -113,23 +114,25 @@ export function AppClient() {
             );
           })}
         </nav>
-        <div className="p-3">
-          <button
-            onClick={() => setPitch((p) => !p)}
-            className="pill w-full justify-center border py-2"
-            style={
-              pitch
-                ? {
-                    backgroundColor: "var(--brand-primary)",
-                    color: "var(--brand-primary-foreground)",
-                    borderColor: "var(--brand-primary)",
-                  }
-                : {}
-            }
-          >
-            🎯 Pitch Guide {pitch ? "ON" : "OFF"}
-          </button>
-        </div>
+        {isDemoMode() ? (
+          <div className="p-3">
+            <button
+              onClick={() => setPitch((p) => !p)}
+              className="pill w-full justify-center border py-2"
+              style={
+                pitch
+                  ? {
+                      backgroundColor: "var(--brand-primary)",
+                      color: "var(--brand-primary-foreground)",
+                      borderColor: "var(--brand-primary)",
+                    }
+                  : {}
+              }
+            >
+              🎯 Pitch Guide {pitch ? "ON" : "OFF"}
+            </button>
+          </div>
+        ) : null}
       </aside>
 
       <div className="min-w-0 flex-1">
@@ -145,23 +148,25 @@ export function AppClient() {
                 {ROLE_LABELS[safeRole]}
               </p>
             </div>
-            <div className="w-36">{roleSelect}</div>
-            <button
-              onClick={() => setPitch((p) => !p)}
-              className="pill border"
-              style={
-                pitch
-                  ? {
-                      backgroundColor: "var(--brand-primary)",
-                      color: "var(--brand-primary-foreground)",
-                      borderColor: "var(--brand-primary)",
-                    }
-                  : {}
-              }
-              title="Pitch Guide"
-            >
-              🎯
-            </button>
+            {isDemoMode() ? <div className="w-36">{roleSelect}</div> : null}
+            {isDemoMode() ? (
+              <button
+                onClick={() => setPitch((p) => !p)}
+                className="pill border"
+                style={
+                  pitch
+                    ? {
+                        backgroundColor: "var(--brand-primary)",
+                        color: "var(--brand-primary-foreground)",
+                        borderColor: "var(--brand-primary)",
+                      }
+                    : {}
+                }
+                title="Pitch Guide"
+              >
+                🎯
+              </button>
+            ) : null}
           </div>
         </header>
 
@@ -170,7 +175,7 @@ export function AppClient() {
         </main>
 
         {/* Pitch Guide card — fits viewport, internal scroll */}
-        {pitch && pitchCopy ? (
+        {pitch && pitchCopy && isDemoMode() ? (
           <div className="no-print fixed inset-x-0 bottom-20 z-30 px-4 lg:bottom-6 lg:left-64 lg:right-6">
             <div
               className="card mx-auto max-h-[70vh] max-w-md overflow-y-auto border-2 p-4 lg:max-w-2xl"
