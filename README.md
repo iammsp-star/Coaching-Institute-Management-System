@@ -46,12 +46,12 @@ Mobile-first single column with bottom navigation on phones; balanced 2-column c
 ## Deployment
 
 - **Demo link (Vercel):** keeps `NEXT_PUBLIC_APP_MODE=demo` — 1-click role switching, Pitch Guide, and sample data stay on.
-- **Coaching institutes link (Cloudflare Pages):** set `NEXT_PUBLIC_APP_MODE=client` and `NEXT_PUBLIC_DEFAULT_COACHING_ID` for the real institute. Build with `npm run pages:build` and deploy `.vercel/output/static` via Wrangler (`npm run pages:dev` for local preview). Note: `@cloudflare/next-on-pages` runs reliably on Linux/macOS/WSL (its Vercel CLI step is flaky on native Windows).
+- **Coaching institutes link (Cloudflare Pages):** set `NEXT_PUBLIC_APP_MODE=client` and `NEXT_PUBLIC_DEFAULT_COACHING_ID` for the real institute. The app now statically exports to `out/`, so Cloudflare Pages needs no deploy command — just set **Build command** = `npm run build` and **Build output directory** = `out`.
 
 ```bash
-# Cloudflare Pages build (run on Linux/macOS/WSL or in CI)
-npm run pages:build
-npx wrangler pages deploy .vercel/output/static
+# Local static export (same as Cloudflare)
+npm run build
+# output is in ./out
 ```
 
 ## Run locally
